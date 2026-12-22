@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>两叶🌱 | 自介</title>
+    <style>
+        :root {
+            --bg-grid: #e4e7eb;
+            --bg-grid-white: #f7f8fa;
+            --card-bg: #ffffff;
+            --text-main: #3d4145;
+            --text-sub: #6c727a;
+            --radius: 18px;
+            --shadow: 0 6px 20px rgba(0, 0, 0, 0.045);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-grid-white);
+            background-image:
+                linear-gradient(90deg, var(--bg-grid) 50%, transparent 50%),
+                linear-gradient(var(--bg-grid) 50%, transparent 50%);
+            background-size: 120px 120px;
+            color: var(--text-main);
+            line-height: 1.75;
+            padding: 28px 14px 48px;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* 主容器：手机单列，电脑双列 */
+        .container {
+            width: 100%;
+            max-width: 1080px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+        .col-left,
+        .col-right {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            min-width: 0;
+        }
+
+        /* 电脑端双列布局 */
+        @media (min-width: 900px) {
+            body {
+                padding: 44px 28px 64px;
+                background-size: 160px 160px;
+            }
+            .container {
+                grid-template-columns: 360px minmax(0, 1fr);
+                align-items: start;
+                gap: 24px;
+            }
+            .col-left {
+                position: sticky;
+                top: 28px;
+            }
+        }
+
+        /* 顶部头像区 */
+        .profile-header {
+            text-align: center;
+            padding: 6px 0 4px;
+        }
+
+        .avatar-wrap {
+            width: 96px;
+            height: 96px;
+            margin: 0 auto;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+            overflow: hidden;
+            background: #d8dce3;
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .name {
+            font-size: 21px;
+            font-weight: 700;
+            margin-top: 10px;
+            color: #2f3439;
+            letter-spacing: 1px;
+        }
+
+        /* 卡片 */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 22px 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.85);
+            min-width: 0;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #2c3035;
+            letter-spacing: 1px;
+            font-family: Georgia, "Songti SC", serif;
+        }
+
+        .info-line {
+            font-size: 15px;
+            margin: 6px 0;
+        }
+
+        .subtle {
+            font-size: 14px;
+            color: var(--text-sub);
+            margin-bottom: 12px;
+        }
+
+        .section-label {
+            font-weight: 600;
+            color: #4a5058;
+            margin-top: 15px;
+            margin-bottom: 4px;
+            font-size: 15px;
+        }
+
+        .section-content {
+            font-size: 14.5px;
+            color: #525860;
+            word-break: break-word;
+        }
+
+        .notice-group {
+            margin: 14px 0;
+            font-size: 14.5px;
+        }
+
+        .notice-highlight {
+            font-weight: 600;
+            color: #2f3542;
+        }
+
+        .ng-card {
+            background: #fffdfd;
+            border: 1px solid #f3e8e8;
+        }
+
+        /* 二维码区 */
+        .qr-card {
+            text-align: center;
+            padding: 8px 0 4px;
+        }
+
+        .qr-box {
+            display: inline-block;
+            background: #fff;
+            padding: 12px;
+            border-radius: 18px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+        }
+
+        .qr-box img {
+            width: 148px;
+            height: 148px;
+            display: block;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        /* 超小屏优化 */
+        @media (max-width: 380px) {
+            body {
+                padding: 20px 10px 40px;
+            }
+            .card {
+                padding: 18px 14px;
+            }
+            .info-line,
+            .section-content,
+            .notice-group {
+                font-size: 13.8px;
+            }
+            .qr-box img {
+                width: 130px;
+                height: 130px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- 左列 -->
+        <div class="col-left">
+            <div class="profile-header">
+                <div class="avatar-wrap">
+                    <img class="avatar" src="img/头像.jpg" alt="两叶头像">
+                </div>
+                <div class="name">两叶🌱</div>
+            </div>
+
+            <!-- About me -->
+            <div class="card">
+                <div class="card-title">✧⋆｡°·✎ About me ✎·°｡⋆✧</div>
+                <div class="info-line">cn：两叶</div>
+                <div class="info-line">07年 ｜ ♀ ｜ ISTP-A（Fe略高个体）</div>
+                <div class="info-line">6w5 ｜ 天秤座 ｜ 砖氪大学牲</div>
+                <div class="info-line">美术转计算机 ｜ 文画双修（低产）</div>
+                <div class="info-line">对象：ESFJ 2w3 天秤座</div>
+            </div>
+
+            <!-- 交友须知 -->
+            <div class="card">
+                <div class="card-title">°｡♡÷---★ 交友须知 ★---÷♡｡°</div>
+                <div class="notice-group">
+                    主玩QQ｜空间妹<br>
+                    空间大多碎碎念｜思考&吐槽｜少量现生<br>
+                    偶尔情绪发泄，发完会快速删掉
+                </div>
+                <div class="notice-group">
+                    交友节奏循序渐进：礼貌→试探→熟络<br>
+                    恋人以外所有关系都欢迎，来找同好！
+                </div>
+                <div class="notice-group">
+                    刚扩列容易打完招呼就冷一会儿<br>
+                    刷空间看到共鸣会积极互动，投缘会主动找小窗
+                </div>
+                <div class="notice-group notice-highlight">
+                    交友偏被动，很喜欢有礼貌的自来熟<br>
+                    胆小列表也ok，心情好会随机找你搭话
+                </div>
+            </div>
+
+            <!-- 二维码 -->
+            <div class="qr-card">
+                <div class="qr-box">
+                    <img src="img/二维码图片.jpg" alt="QQ二维码">
+                </div>
+            </div>
+        </div>
+
+        <!-- 右列 -->
+        <div class="col-right">
+            <!-- 坑 -->
+            <div class="card">
+                <div class="card-title">✞☆★---★ 坑 ★---★☆✞</div>
+                <div class="subtle">（仅代表接触过，可以聊，不是大佬，很多浅尝/未看完）</div>
+
+                <div class="section-content">□ 2.5次元 ｜ 二三次元都可聊</div>
+                <div class="section-content">□ 偏好：gl＞bl＝gb＞bg</div>
+
+                <div class="section-label">□ 游戏</div>
+                <div class="section-content">
+                    Steam：晕晕电波症候群｜主播女孩重度依赖｜恶魔轮盘｜机械狂欢｜后室清洁小队｜逃离后室｜饥荒｜风之旅人｜R.E.P.O.｜锈湖The Past Within｜WEBFISHING｜YAPYAP<br>
+                    主机：喷3｜皮克敏4<br>
+                    手游：光遇｜1999｜皮克敏bloom
+                </div>
+
+                <div class="section-label">□ 漫画</div>
+                <div class="section-content">我爱艾米｜有兽焉｜工作细胞lady｜沉默寡言却超合拍的黑猫酱</div>
+
+                <div class="section-label">□ 番剧</div>
+                <div class="section-content">魔圆｜迷宫饭｜极恶老大｜地狱客栈｜非人哉｜孤独摇滚｜哭泣少女乐队｜动物狂想曲｜小绿和小蓝｜狐妖小红娘｜盛世妆娘</div>
+
+                <div class="section-label">□ 其它</div>
+                <div class="section-content">
+                    后室（只喜欢几个明星实体&层级）<br>
+                    MBTI｜面包体+王维诗都搞，吃融化无差<br>
+                    术力口｜主听歌｜葱钻少量<br>
+                    歌姬：miku、teto、足立零、GUMI、镜音双子、巡音流歌<br>
+                    P主：r-906、春卷饭、deco*27<br>
+                    喜欢的up：怒九笑、沃玛、碳碳、雀巢、emotional勃、菲比、SKYE魏、Z贤者
+                </div>
+            </div>
+
+            <!-- NG -->
+            <div class="card ng-card">
+                <div class="card-title">∴✕---★ NG ★---✕∴</div>
+                <div class="section-content">
+                    一些大家都会讨厌的顺直行为，比如拿人开黄腔、把同性恋当“玩得花”、用“正常”压人、男/女拳
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
