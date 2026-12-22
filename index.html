@@ -6,8 +6,8 @@
     <title>两叶🌱 | 自介</title>
     <style>
         :root {
-            --bg-grid: #e4e7eb;
             --bg-grid-white: #f7f8fa;
+            --strip-color: rgba(120, 130, 145, 0.22); /* 半透明灰带，交叉自动变深 */
             --card-bg: #ffffff;
             --text-main: #3d4145;
             --text-sub: #6c727a;
@@ -29,10 +29,11 @@
         body {
             font-family: "PingFang SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--bg-grid-white);
+            /* 半透明横纵条纹，叠加处自动加深 */
             background-image:
-                linear-gradient(90deg, var(--bg-grid) 50%, transparent 50%),
-                linear-gradient(var(--bg-grid) 50%, transparent 50%);
-            background-size: 120px 120px;
+                linear-gradient(90deg, var(--strip-color) 25%, transparent 25%),
+                linear-gradient(var(--strip-color) 25%, transparent 25%);
+            background-size: 90px 90px;
             color: var(--text-main);
             line-height: 1.75;
             padding: 28px 14px 48px;
@@ -40,7 +41,6 @@
             overflow-x: hidden;
         }
 
-        /* 主容器：手机单列，电脑双列 */
         .container {
             width: 100%;
             max-width: 1080px;
@@ -58,11 +58,10 @@
             min-width: 0;
         }
 
-        /* 电脑端双列布局 */
         @media (min-width: 900px) {
             body {
                 padding: 44px 28px 64px;
-                background-size: 160px 160px;
+                background-size: 120px 120px;
             }
             .container {
                 grid-template-columns: 360px minmax(0, 1fr);
@@ -75,7 +74,6 @@
             }
         }
 
-        /* 顶部头像区 */
         .profile-header {
             text-align: center;
             padding: 6px 0 4px;
@@ -107,7 +105,6 @@
             letter-spacing: 1px;
         }
 
-        /* 卡片 */
         .card {
             background: var(--card-bg);
             border-radius: var(--radius);
@@ -167,7 +164,6 @@
             border: 1px solid #f3e8e8;
         }
 
-        /* 二维码区 */
         .qr-card {
             text-align: center;
             padding: 8px 0 4px;
@@ -189,10 +185,10 @@
             object-fit: cover;
         }
 
-        /* 超小屏优化 */
         @media (max-width: 380px) {
             body {
                 padding: 20px 10px 40px;
+                background-size: 75px 75px;
             }
             .card {
                 padding: 18px 14px;
@@ -212,7 +208,6 @@
 <body>
 
     <div class="container">
-        <!-- 左列 -->
         <div class="col-left">
             <div class="profile-header">
                 <div class="avatar-wrap">
@@ -221,7 +216,6 @@
                 <div class="name">两叶🌱</div>
             </div>
 
-            <!-- About me -->
             <div class="card">
                 <div class="card-title">✧⋆｡°·✎ About me ✎·°｡⋆✧</div>
                 <div class="info-line">cn：两叶</div>
@@ -231,7 +225,6 @@
                 <div class="info-line">对象：ESFJ 2w3 天秤座</div>
             </div>
 
-            <!-- 交友须知 -->
             <div class="card">
                 <div class="card-title">°｡♡÷---★ 交友须知 ★---÷♡｡°</div>
                 <div class="notice-group">
@@ -253,7 +246,6 @@
                 </div>
             </div>
 
-            <!-- 二维码 -->
             <div class="qr-card">
                 <div class="qr-box">
                     <img src="img/二维码图片.jpg" alt="QQ二维码">
@@ -261,9 +253,7 @@
             </div>
         </div>
 
-        <!-- 右列 -->
         <div class="col-right">
-            <!-- 坑 -->
             <div class="card">
                 <div class="card-title">✞☆★---★ 坑 ★---★☆✞</div>
                 <div class="subtle">（仅代表接触过，可以聊，不是大佬，很多浅尝/未看完）</div>
@@ -282,7 +272,7 @@
                 <div class="section-content">我爱艾米｜有兽焉｜工作细胞lady｜沉默寡言却超合拍的黑猫酱</div>
 
                 <div class="section-label">□ 番剧</div>
-                <div class="section-content">魔圆｜迷宫饭｜极恶老大｜地狱客栈｜非人哉｜孤独摇滚｜哭泣少女乐队｜动物狂想曲｜小绿和小蓝｜狐妖小红娘｜盛世妆娘</div>
+                <div class="section-content">罗小黑战记｜魔圆｜迷宫饭｜极恶老大｜地狱客栈｜非人哉｜孤独摇滚｜哭泣少女乐队｜动物狂想曲｜小绿和小蓝｜狐妖小红娘｜盛世妆娘</div>
 
                 <div class="section-label">□ 其它</div>
                 <div class="section-content">
@@ -295,7 +285,6 @@
                 </div>
             </div>
 
-            <!-- NG -->
             <div class="card ng-card">
                 <div class="card-title">∴✕---★ NG ★---✕∴</div>
                 <div class="section-content">
